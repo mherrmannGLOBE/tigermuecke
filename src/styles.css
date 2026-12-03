@@ -1,0 +1,142 @@
+/* Plain CSS keeps the layout easy to change without learning a CSS framework. */
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #243746;
+}
+.app {
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+.app-header {
+    padding: 14px 20px;
+    border-bottom: 1px solid #dce3e8;
+}
+h1 {
+    margin: 0 0 6px;
+    font-size: 22px;
+}
+.app-header p {
+    margin: 0;
+    font-size: 14px;
+}
+.map-section {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+}
+arcgis-map {
+    width: 100%;
+    height: 100%;
+}
+.map-status {
+    position: absolute;
+    top: 12px;
+    left: 64px;
+    right: 64px;
+    width: fit-content;
+    max-width: calc(100% - 128px);
+    margin: 0;
+    padding: 8px 12px;
+    background: white;
+    border-radius: 4px;
+    box-shadow: 0 1px 5px #0003;
+    font-size: 13px;
+    pointer-events: none;
+}
+.map-status-error {
+    color: #9b1c1c;
+    pointer-events: auto;
+}
+/* Keep the timeline usable on both phones and larger screens. */
+arcgis-time-bar {
+    width: min(640px, calc(100vw - 40px));
+}
+@media (max-width: 600px) {
+    .app-header {
+        padding: 10px 14px;
+    }
+    h1 {
+        font-size: 18px;
+    }
+    .app-header p {
+        font-size: 12px;
+    }
+}
+
+/* Keep the language selector beside the title, wrapping on small screens. */
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.language-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+.language-selector select {
+    font: inherit;
+    padding: 6px 8px;
+    border: 1px solid #aab8c2;
+    border-radius: 4px;
+    background: white;
+    color: inherit;
+}
+.language-selector select:focus-visible {
+    outline: 2px solid #0072b2;
+    outline-offset: 2px;
+}
+
+/* ArcGIS positions this card above the attribution in the bottom-right map slot. */
+.category-chart {
+    width: min(300px, calc(100vw - 40px));
+    padding: 12px;
+    background: white;
+    border-radius: 4px;
+    box-shadow: 0 1px 5px #0003;
+}
+.category-chart h2 {
+    margin: 0 0 4px;
+    font-size: 15px;
+}
+.category-chart p {
+    margin: 0 0 6px;
+    font-size: 12px;
+    color: #526472;
+}
+.category-chart arcgis-chart {
+    display: block;
+    height: 220px;
+    width: 100%;
+}
+@media (max-width: 700px) {
+    .category-chart {
+        width: 230px;
+    }
+    .category-chart arcgis-chart {
+        height: 170px;
+    }
+    arcgis-time-bar {
+        width: min(300px, calc(100vw - 40px));
+    }
+}
+
+/* Leave room for the chart below the Editor when both panels are open. */
+arcgis-editor {
+    max-height: max(180px, calc(100dvh - 470px));
+    overflow: auto;
+}
+@media (max-width: 700px) {
+    .category-chart {
+        margin-bottom: 65px;
+    }
+}

@@ -1,0 +1,16 @@
+# Installed dependencies and generated build files
+node_modules/
+dist/
+
+# Local logs and machine-specific settings
+*.log
+.env
+.env.*
+!.env.example
+*.local
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.husky/_/
+.lovable/

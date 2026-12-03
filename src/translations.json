@@ -1,0 +1,158 @@
+{
+    "appTitle": {
+        "en": "GLOBE map starter",
+        "de": "GLOBE Kartenstarter",
+        "fr": "GLOBE – carte de départ",
+        "it": "GLOBE – mappa iniziale"
+    },
+    "layerTitle": {
+        "en": "Test data",
+        "de": "Beispieldaten",
+        "fr": "Données exemples",
+        "it": "Dati di esempio"
+    },
+    "instructions": {
+        "en": "Click a point for details. Use the timeline to filter by date.",
+        "de": "Punkt anklicken für Details. Mit dem Zeitschieber nach Datum filtern.",
+        "fr": "Cliquez sur un point pour les détails. Filtrez par date avec le curseur temporel.",
+        "it": "Seleziona un punto per i dettagli. Filtra per data con il cursore temporale."
+    },
+    "language": {
+        "en": "Language",
+        "de": "Sprache",
+        "fr": "Langue",
+        "it": "Lingua"
+    },
+    "mapLabel": {
+        "en": "Observation map",
+        "de": "Beobachtungskarte",
+        "fr": "Carte des observations",
+        "it": "Mappa delle osservazioni"
+    },
+    "loading": {
+        "en": "Loading map and observations…",
+        "de": "Karte und Beobachtungen werden geladen…",
+        "fr": "Chargement de la carte et des observations…",
+        "it": "Caricamento della mappa e delle osservazioni…"
+    },
+    "ready": {
+        "en": "Map ready. Click a point for details.",
+        "de": "Karte bereit. Punkt anklicken für Details.",
+        "fr": "Carte prête. Cliquez sur un point pour les détails.",
+        "it": "Mappa pronta. Seleziona un punto per i dettagli."
+    },
+    "readyTimeline": {
+        "en": "Click a point for details. Use the timeline to filter observations.",
+        "de": "Punkt anklicken für Details. Der Zeitschieber filtert die Beobachtungen.",
+        "fr": "Cliquez sur un point pour les détails. Le curseur temporel filtre les observations.",
+        "it": "Seleziona un punto per i dettagli. Il cursore temporale filtra le osservazioni."
+    },
+    "noTime": {
+        "en": "Map ready. This layer has no usable time range; the timeline is hidden.",
+        "de": "Karte bereit. Kein nutzbarer Zeitbereich vorhanden; der Zeitschieber bleibt ausgeblendet.",
+        "fr": "Carte prête. Aucune période utilisable ; le curseur temporel est masqué.",
+        "it": "Mappa pronta. Nessun intervallo temporale utilizzabile; il cursore è nascosto."
+    },
+    "empty": {
+        "en": "Layer connected, but it contains no features. Add points using the Editor or ArcGIS Online.",
+        "de": "Layer verbunden, aber noch leer. Punkte mit dem Editor oder in ArcGIS Online hinzufügen.",
+        "fr": "La couche est connectée, mais vide. Ajoutez des points avec l’éditeur ou dans ArcGIS Online.",
+        "it": "Il layer è collegato ma vuoto. Aggiungi punti con l’editor o in ArcGIS Online."
+    },
+    "loadError": {
+        "en": "Could not load the map or observations. Check your connection and the item ID and layer number in src/MapView.tsx. The layer must be shared publicly.",
+        "de": "Karte oder Beobachtungen konnten nicht geladen werden. Verbindung, Item-ID und Layernummer in src/MapView.tsx prüfen. Der Layer muss öffentlich freigegeben sein.",
+        "fr": "Impossible de charger la carte ou les observations. Vérifiez la connexion, l’identifiant et le numéro de couche dans src/MapView.tsx. La couche doit être publique.",
+        "it": "Impossibile caricare la mappa o le osservazioni. Controlla la connessione, l’ID e il numero del layer in src/MapView.tsx. Il layer deve essere pubblico."
+    },
+    "showLegend": {
+        "en": "Show legend",
+        "de": "Legende anzeigen",
+        "fr": "Afficher la légende",
+        "it": "Mostra legenda"
+    },
+    "editObservations": {
+        "en": "Edit observations",
+        "de": "Beobachtungen bearbeiten",
+        "fr": "Modifier les observations",
+        "it": "Modifica osservazioni"
+    },
+    "collapse": {
+        "en": "Collapse",
+        "de": "Einklappen",
+        "fr": "Réduire",
+        "it": "Comprimi"
+    },
+    "name": {
+        "en": "Name",
+        "de": "Name",
+        "fr": "Nom",
+        "it": "Nome"
+    },
+    "category": {
+        "en": "Category",
+        "de": "Kategorie",
+        "fr": "Catégorie",
+        "it": "Categoria"
+    },
+    "description": {
+        "en": "Description",
+        "de": "Beschreibung",
+        "fr": "Description",
+        "it": "Descrizione"
+    },
+    "observationDate": {
+        "en": "Observation date",
+        "de": "Beobachtungsdatum",
+        "fr": "Date d’observation",
+        "it": "Data dell’osservazione"
+    },
+    "category1": {
+        "en": "Category 1",
+        "de": "Kategorie 1",
+        "fr": "Catégorie 1",
+        "it": "Categoria 1"
+    },
+    "category2": {
+        "en": "Category 2",
+        "de": "Kategorie 2",
+        "fr": "Catégorie 2",
+        "it": "Categoria 2"
+    },
+    "category3": {
+        "en": "Category 3",
+        "de": "Kategorie 3",
+        "fr": "Catégorie 3",
+        "it": "Categoria 3"
+    },
+    "otherCategory": {
+        "en": "Other / no category",
+        "de": "Andere / keine Kategorie",
+        "fr": "Autre / sans catégorie",
+        "it": "Altro / nessuna categoria"
+    },
+    "chartTitle": {
+        "en": "Category distribution",
+        "de": "Verteilung der Kategorien",
+        "fr": "Répartition des catégories",
+        "it": "Distribuzione delle categorie"
+    },
+    "chartAll": {
+        "en": "All observations · current date filter",
+        "de": "Alle Beobachtungen · aktueller Datumsfilter",
+        "fr": "Toutes les observations · filtre de dates actuel",
+        "it": "Tutte le osservazioni · filtro date attuale"
+    },
+    "chartSelected": {
+        "en": "{count} selected observations",
+        "de": "{count} ausgewählte Beobachtungen",
+        "fr": "{count} observations sélectionnées",
+        "it": "{count} osservazioni selezionate"
+    },
+    "chartError": {
+        "en": "Could not load the chart.",
+        "de": "Diagramm konnte nicht geladen werden.",
+        "fr": "Impossible de charger le graphique.",
+        "it": "Impossibile caricare il grafico."
+    }
+}
