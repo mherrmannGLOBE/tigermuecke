@@ -6,10 +6,10 @@
         "it": "GLOBE – mappa iniziale"
     },
     "layerTitle": {
-        "en": "Test data",
-        "de": "Beispieldaten",
-        "fr": "Données exemples",
-        "it": "Dati di esempio"
+        "en": "Mosquito reports",
+        "de": "Mückenmeldungen",
+        "fr": "Signalements de moustiques",
+        "it": "Segnalazioni di zanzare"
     },
     "instructions": {
         "en": "Click a point for details. Use the timeline to filter by date.",
@@ -72,10 +72,10 @@
         "it": "Mostra legenda"
     },
     "editObservations": {
-        "en": "Edit observations",
-        "de": "Beobachtungen bearbeiten",
-        "fr": "Modifier les observations",
-        "it": "Modifica osservazioni"
+        "en": "Add or edit entries",
+        "de": "Eintrag hinzufügen oder bearbeiten",
+        "fr": "Ajouter ou modifier une saisie",
+        "it": "Aggiungi o modifica una segnalazione"
     },
     "collapse": {
         "en": "Collapse",
@@ -89,53 +89,17 @@
         "fr": "Nom",
         "it": "Nome"
     },
-    "category": {
-        "en": "Category",
-        "de": "Kategorie",
-        "fr": "Catégorie",
-        "it": "Categoria"
-    },
     "description": {
         "en": "Description",
         "de": "Beschreibung",
         "fr": "Description",
         "it": "Descrizione"
     },
-    "observationDate": {
-        "en": "Observation date",
-        "de": "Beobachtungsdatum",
-        "fr": "Date d’observation",
-        "it": "Data dell’osservazione"
-    },
-    "category1": {
-        "en": "Category 1",
-        "de": "Kategorie 1",
-        "fr": "Catégorie 1",
-        "it": "Categoria 1"
-    },
-    "category2": {
-        "en": "Category 2",
-        "de": "Kategorie 2",
-        "fr": "Catégorie 2",
-        "it": "Categoria 2"
-    },
-    "category3": {
-        "en": "Category 3",
-        "de": "Kategorie 3",
-        "fr": "Catégorie 3",
-        "it": "Categoria 3"
-    },
-    "otherCategory": {
-        "en": "Other / no category",
-        "de": "Andere / keine Kategorie",
-        "fr": "Autre / sans catégorie",
-        "it": "Altro / nessuna categoria"
-    },
     "chartTitle": {
-        "en": "Category distribution",
-        "de": "Verteilung der Kategorien",
-        "fr": "Répartition des catégories",
-        "it": "Distribuzione delle categorie"
+        "en": "Breeding sites by type",
+        "de": "Brutstätten nach Typ",
+        "fr": "Gîtes larvaires par type",
+        "it": "Focolai larvali per tipo"
     },
     "chartAll": {
         "en": "All observations · current date filter",
@@ -154,5 +118,503 @@
         "de": "Diagramm konnte nicht geladen werden.",
         "fr": "Impossible de charger le graphique.",
         "it": "Impossibile caricare il grafico."
+    },
+    "sectionGeneral": {
+        "en": "1. New entry",
+        "de": "1. Neuer Punkt",
+        "fr": "1. Nouveau point",
+        "it": "1. Nuovo punto"
+    },
+    "sectionGeneralHint": {
+        "en": "Location: click the map, or use the \"New entry at my location (GPS)\" button.",
+        "de": "Standort: auf der Karte setzen oder die Schaltfläche «Neuer Punkt an meinem Standort (GPS)» verwenden.",
+        "fr": "Emplacement : cliquez sur la carte ou utilisez le bouton « Nouveau point à ma position (GPS) ».",
+        "it": "Posizione: clicca sulla mappa oppure usa il pulsante «Nuovo punto alla mia posizione (GPS)»."
+    },
+    "reporter": {
+        "en": "Name, organisation or school",
+        "de": "Name, Organisation oder Schule",
+        "fr": "Nom, organisation ou école",
+        "it": "Nome, organizzazione o scuola"
+    },
+    "observationDateTime": {
+        "en": "Date and time",
+        "de": "Datum und Uhrzeit",
+        "fr": "Date et heure",
+        "it": "Data e ora"
+    },
+    "canton": {
+        "en": "Canton",
+        "de": "Kanton",
+        "fr": "Canton",
+        "it": "Cantone"
+    },
+    "municipality": {
+        "en": "Municipality of sighting",
+        "de": "Sichtungsgemeinde",
+        "fr": "Commune de l’observation",
+        "it": "Comune dell’avvistamento"
+    },
+    "address": {
+        "en": "Address of sighting",
+        "de": "Sichtungsadresse",
+        "fr": "Adresse de l’observation",
+        "it": "Indirizzo dell’avvistamento"
+    },
+    "comments": {
+        "en": "Comments",
+        "de": "Kommentare",
+        "fr": "Commentaires",
+        "it": "Commenti"
+    },
+    "sectionBreeding": {
+        "en": "2a. Breeding sites (egg-laying sites)",
+        "de": "2a. Brutstätten (Eiablageorte)",
+        "fr": "2a. Gîtes larvaires (lieux de ponte)",
+        "it": "2a. Focolai larvali (luoghi di ovideposizione)"
+    },
+    "sectionBreedingHint": {
+        "en": "Describe the breeding site you found.",
+        "de": "Beschreibung der gefundenen Brutstätte.",
+        "fr": "Décrivez le gîte larvaire trouvé.",
+        "it": "Descrivi il focolaio larvale trovato."
+    },
+    "breedingSite": {
+        "en": "Type of breeding site",
+        "de": "Was für eine Brutstätte?",
+        "fr": "Type de gîte larvaire",
+        "it": "Tipo di focolaio larvale"
+    },
+    "siteFlowerPot": {
+        "en": "Flower pot",
+        "de": "Blumentopf",
+        "fr": "Pot de fleurs",
+        "it": "Vaso da fiori"
+    },
+    "siteRainBarrel": {
+        "en": "Rain barrel",
+        "de": "Regentonne",
+        "fr": "Tonneau de pluie",
+        "it": "Bidone per l’acqua piovana"
+    },
+    "siteBirdBath": {
+        "en": "Bird bath or watering can",
+        "de": "Vogelbad oder Giesskanne",
+        "fr": "Bain d’oiseaux ou arrosoir",
+        "it": "Abbeveratoio per uccelli o annaffiatoio"
+    },
+    "siteGutter": {
+        "en": "Blocked gutter",
+        "de": "Verstopfte Dachrinne",
+        "fr": "Gouttière bouchée",
+        "it": "Grondaia intasata"
+    },
+    "siteCupsTyres": {
+        "en": "Cups and tyres",
+        "de": "Becher und Reifen",
+        "fr": "Gobelets et pneus",
+        "it": "Bicchieri e pneumatici"
+    },
+    "siteDrain": {
+        "en": "Drain pipe or manhole",
+        "de": "Abflussrohr oder Schacht/Dohle",
+        "fr": "Tuyau d’évacuation ou regard",
+        "it": "Tubo di scarico o tombino"
+    },
+    "siteWallHole": {
+        "en": "Hole in a wall",
+        "de": "Loch in Mauer",
+        "fr": "Trou dans un mur",
+        "it": "Buco nel muro"
+    },
+    "siteTarp": {
+        "en": "Plastic sheet or cover",
+        "de": "Plastikplane oder Abdeckung",
+        "fr": "Bâche ou couverture en plastique",
+        "it": "Telo di plastica o copertura"
+    },
+    "noBreedingSite": {
+        "en": "No breeding site entered",
+        "de": "Keine Brutstätte angegeben",
+        "fr": "Aucun gîte indiqué",
+        "it": "Nessun focolaio indicato"
+    },
+    "breedingSiteAction": {
+        "en": "Breeding site removed / emptied / covered",
+        "de": "Brutstätte entfernt / geleert / abgedeckt",
+        "fr": "Gîte supprimé / vidé / couvert",
+        "it": "Focolaio rimosso / svuotato / coperto"
+    },
+    "yes": {
+        "en": "Yes",
+        "de": "Ja",
+        "fr": "Oui",
+        "it": "Sì"
+    },
+    "no": {
+        "en": "No",
+        "de": "Nein",
+        "fr": "Non",
+        "it": "No"
+    },
+    "notPossible": {
+        "en": "Not possible",
+        "de": "Nicht möglich",
+        "fr": "Pas possible",
+        "it": "Non possibile"
+    },
+    "sectionEggTrap": {
+        "en": "2b. Egg traps",
+        "de": "2b. Eifallen",
+        "fr": "2b. Pièges pondoirs",
+        "it": "2b. Ovitrappole"
+    },
+    "photoHelp1": {
+        "en": "See photo guide 1.",
+        "de": "Siehe Fotohilfe 1.",
+        "fr": "Voir l’aide photo 1.",
+        "it": "Vedi aiuto fotografico 1."
+    },
+    "trapStart": {
+        "en": "Date set up",
+        "de": "Aufstelldatum",
+        "fr": "Date de pose",
+        "it": "Data di posa"
+    },
+    "trapEnd": {
+        "en": "Date collected",
+        "de": "Einsammeldatum",
+        "fr": "Date de relève",
+        "it": "Data di raccolta"
+    },
+    "exposureDays": {
+        "en": "Exposure time (days)",
+        "de": "Expositionsdauer (Tage)",
+        "fr": "Durée d’exposition (jours)",
+        "it": "Durata di esposizione (giorni)"
+    },
+    "catchDays": {
+        "en": "Trapping time (days)",
+        "de": "Fangdauer (Tage)",
+        "fr": "Durée de capture (jours)",
+        "it": "Durata di cattura (giorni)"
+    },
+    "calculatedHint": {
+        "en": "Calculated from the two dates.",
+        "de": "Wird aus den beiden Daten berechnet.",
+        "fr": "Calculé à partir des deux dates.",
+        "it": "Calcolato dalle due date."
+    },
+    "trapCondition": {
+        "en": "Condition of the trap",
+        "de": "Zustand der Falle",
+        "fr": "État du piège",
+        "it": "Stato della trappola"
+    },
+    "trapConditionHint": {
+        "en": "Needed to interpret a result of 0 eggs.",
+        "de": "Wichtig, damit 0 Eier interpretierbar sind.",
+        "fr": "Nécessaire pour interpréter un résultat de 0 œuf.",
+        "it": "Necessario per interpretare un risultato di 0 uova."
+    },
+    "conditionOk": {
+        "en": "OK",
+        "de": "In Ordnung",
+        "fr": "En ordre",
+        "it": "In ordine"
+    },
+    "conditionDriedOut": {
+        "en": "Dried out",
+        "de": "Ausgetrocknet",
+        "fr": "Asséché",
+        "it": "Prosciugata"
+    },
+    "conditionTippedOver": {
+        "en": "Tipped over",
+        "de": "Umgekippt",
+        "fr": "Renversé",
+        "it": "Rovesciata"
+    },
+    "conditionMissing": {
+        "en": "Missing",
+        "de": "Verschwunden",
+        "fr": "Disparu",
+        "it": "Scomparsa"
+    },
+    "conditionOther": {
+        "en": "Other (see comments)",
+        "de": "Anderes (siehe Kommentare)",
+        "fr": "Autre (voir commentaires)",
+        "it": "Altro (vedi commenti)"
+    },
+    "eggsFound": {
+        "en": "Eggs found",
+        "de": "Eier gefunden",
+        "fr": "Œufs trouvés",
+        "it": "Uova trovate"
+    },
+    "eggsAedes": {
+        "en": "Number of eggs: Aedes mosquitoes",
+        "de": "Anzahl Eier: Aedes-Mücken",
+        "fr": "Nombre d’œufs : moustiques Aedes",
+        "it": "Numero di uova: zanzare Aedes"
+    },
+    "eggsAnopheles": {
+        "en": "Number of eggs: Anopheles mosquitoes",
+        "de": "Anzahl Eier: Anopheles-Mücken",
+        "fr": "Nombre d’œufs : moustiques Anopheles",
+        "it": "Numero di uova: zanzare Anopheles"
+    },
+    "eggsCulex": {
+        "en": "Number of eggs: Culex mosquitoes",
+        "de": "Anzahl Eier: Culex-Mücken",
+        "fr": "Nombre d’œufs : moustiques Culex",
+        "it": "Numero di uova: zanzare Culex"
+    },
+    "eggPhotos": {
+        "en": "Photos of the eggs",
+        "de": "Fotos der Eier",
+        "fr": "Photos des œufs",
+        "it": "Foto delle uova"
+    },
+    "sectionAdults": {
+        "en": "2c. Adult mosquitoes",
+        "de": "2c. Adulte Mücken",
+        "fr": "2c. Moustiques adultes",
+        "it": "2c. Zanzare adulte"
+    },
+    "photoHelp2": {
+        "en": "See photo guide 2.",
+        "de": "Siehe Fotohilfe 2.",
+        "fr": "Voir l’aide photo 2.",
+        "it": "Vedi aiuto fotografico 2."
+    },
+    "adultsFound": {
+        "en": "Adult mosquitoes found in trap",
+        "de": "Adulte Mücken in Falle gefunden",
+        "fr": "Moustiques adultes trouvés dans le piège",
+        "it": "Zanzare adulte trovate nella trappola"
+    },
+    "adultsAlbopictus": {
+        "en": "Number: Asian tiger mosquito (Aedes albopictus)",
+        "de": "Anzahl: Asiatische Tigermücke (Aedes albopictus)",
+        "fr": "Nombre : moustique tigre (Aedes albopictus)",
+        "it": "Numero: zanzara tigre (Aedes albopictus)"
+    },
+    "adultsJaponicus": {
+        "en": "Number: Asian bush mosquito (Aedes japonicus)",
+        "de": "Anzahl: Japanische Buschmücke (Aedes japonicus)",
+        "fr": "Nombre : moustique japonais (Aedes japonicus)",
+        "it": "Numero: zanzara giapponese (Aedes japonicus)"
+    },
+    "adultsKoreicus": {
+        "en": "Number: Korean bush mosquito (Aedes koreicus)",
+        "de": "Anzahl: Koreanische Buschmücke (Aedes koreicus)",
+        "fr": "Nombre : moustique coréen (Aedes koreicus)",
+        "it": "Numero: zanzara coreana (Aedes koreicus)"
+    },
+    "adultPhotos": {
+        "en": "Photos of the mosquitoes",
+        "de": "Fotos der Mücken",
+        "fr": "Photos des moustiques",
+        "it": "Foto delle zanzare"
+    },
+    "gpsButton": {
+        "en": "New entry at my location (GPS)",
+        "de": "Neuer Punkt an meinem Standort (GPS)",
+        "fr": "Nouveau point à ma position (GPS)",
+        "it": "Nuovo punto alla mia posizione (GPS)"
+    },
+    "gpsButtonHint": {
+        "en": "Uses your device location and opens the form.",
+        "de": "Verwendet den Standort Ihres Geräts und öffnet das Formular.",
+        "fr": "Utilise la position de votre appareil et ouvre le formulaire.",
+        "it": "Usa la posizione del dispositivo e apre il modulo."
+    },
+    "gpsLocating": {
+        "en": "Finding your location…",
+        "de": "Standort wird ermittelt…",
+        "fr": "Recherche de votre position…",
+        "it": "Ricerca della posizione…"
+    },
+    "gpsReady": {
+        "en": "Point placed at your location. Fill in the form and save.",
+        "de": "Punkt an Ihrem Standort gesetzt. Formular ausfüllen und speichern.",
+        "fr": "Point placé à votre position. Remplissez le formulaire et enregistrez.",
+        "it": "Punto posizionato. Compila il modulo e salva."
+    },
+    "gpsError": {
+        "en": "Location not available. Allow location access or place the point on the map.",
+        "de": "Standort nicht verfügbar. Standortzugriff erlauben oder Punkt auf der Karte setzen.",
+        "fr": "Position indisponible. Autorisez l’accès à la position ou placez le point sur la carte.",
+        "it": "Posizione non disponibile. Consenti l’accesso alla posizione o posiziona il punto sulla mappa."
+    },
+    "gpsUnavailable": {
+        "en": "This browser cannot provide a location. Place the point on the map.",
+        "de": "Dieser Browser kann keinen Standort liefern. Punkt auf der Karte setzen.",
+        "fr": "Ce navigateur ne fournit pas de position. Placez le point sur la carte.",
+        "it": "Questo browser non fornisce la posizione. Posiziona il punto sulla mappa."
+    },
+    "missingFields": {
+        "en": "These fields are missing in the ArcGIS layer and are hidden in the form:",
+        "de": "Diese Felder fehlen im ArcGIS-Layer und werden im Formular ausgeblendet:",
+        "fr": "Ces champs manquent dans la couche ArcGIS et sont masqués dans le formulaire :",
+        "it": "Questi campi mancano nel layer ArcGIS e sono nascosti nel modulo:"
+    },
+    "cantonAG": {
+        "en": "Aargau",
+        "de": "Aargau",
+        "fr": "Argovie",
+        "it": "Argovia"
+    },
+    "cantonAI": {
+        "en": "Appenzell Innerrhoden",
+        "de": "Appenzell Innerrhoden",
+        "fr": "Appenzell Rhodes-Intérieures",
+        "it": "Appenzello Interno"
+    },
+    "cantonAR": {
+        "en": "Appenzell Ausserrhoden",
+        "de": "Appenzell Ausserrhoden",
+        "fr": "Appenzell Rhodes-Extérieures",
+        "it": "Appenzello Esterno"
+    },
+    "cantonBE": {
+        "en": "Bern",
+        "de": "Bern",
+        "fr": "Berne",
+        "it": "Berna"
+    },
+    "cantonBL": {
+        "en": "Basel-Landschaft",
+        "de": "Basel-Landschaft",
+        "fr": "Bâle-Campagne",
+        "it": "Basilea Campagna"
+    },
+    "cantonBS": {
+        "en": "Basel-Stadt",
+        "de": "Basel-Stadt",
+        "fr": "Bâle-Ville",
+        "it": "Basilea Città"
+    },
+    "cantonFR": {
+        "en": "Fribourg",
+        "de": "Freiburg",
+        "fr": "Fribourg",
+        "it": "Friburgo"
+    },
+    "cantonGE": {
+        "en": "Geneva",
+        "de": "Genf",
+        "fr": "Genève",
+        "it": "Ginevra"
+    },
+    "cantonGL": {
+        "en": "Glarus",
+        "de": "Glarus",
+        "fr": "Glaris",
+        "it": "Glarona"
+    },
+    "cantonGR": {
+        "en": "Graubünden",
+        "de": "Graubünden",
+        "fr": "Grisons",
+        "it": "Grigioni"
+    },
+    "cantonJU": {
+        "en": "Jura",
+        "de": "Jura",
+        "fr": "Jura",
+        "it": "Giura"
+    },
+    "cantonLU": {
+        "en": "Lucerne",
+        "de": "Luzern",
+        "fr": "Lucerne",
+        "it": "Lucerna"
+    },
+    "cantonNE": {
+        "en": "Neuchâtel",
+        "de": "Neuenburg",
+        "fr": "Neuchâtel",
+        "it": "Neuchâtel"
+    },
+    "cantonNW": {
+        "en": "Nidwalden",
+        "de": "Nidwalden",
+        "fr": "Nidwald",
+        "it": "Nidvaldo"
+    },
+    "cantonOW": {
+        "en": "Obwalden",
+        "de": "Obwalden",
+        "fr": "Obwald",
+        "it": "Obvaldo"
+    },
+    "cantonSG": {
+        "en": "St. Gallen",
+        "de": "St. Gallen",
+        "fr": "Saint-Gall",
+        "it": "San Gallo"
+    },
+    "cantonSH": {
+        "en": "Schaffhausen",
+        "de": "Schaffhausen",
+        "fr": "Schaffhouse",
+        "it": "Sciaffusa"
+    },
+    "cantonSO": {
+        "en": "Solothurn",
+        "de": "Solothurn",
+        "fr": "Soleure",
+        "it": "Soletta"
+    },
+    "cantonSZ": {
+        "en": "Schwyz",
+        "de": "Schwyz",
+        "fr": "Schwyz",
+        "it": "Svitto"
+    },
+    "cantonTG": {
+        "en": "Thurgau",
+        "de": "Thurgau",
+        "fr": "Thurgovie",
+        "it": "Turgovia"
+    },
+    "cantonTI": {
+        "en": "Ticino",
+        "de": "Tessin",
+        "fr": "Tessin",
+        "it": "Ticino"
+    },
+    "cantonUR": {
+        "en": "Uri",
+        "de": "Uri",
+        "fr": "Uri",
+        "it": "Uri"
+    },
+    "cantonVD": {
+        "en": "Vaud",
+        "de": "Waadt",
+        "fr": "Vaud",
+        "it": "Vaud"
+    },
+    "cantonVS": {
+        "en": "Valais",
+        "de": "Wallis",
+        "fr": "Valais",
+        "it": "Vallese"
+    },
+    "cantonZG": {
+        "en": "Zug",
+        "de": "Zug",
+        "fr": "Zoug",
+        "it": "Zugo"
+    },
+    "cantonZH": {
+        "en": "Zurich",
+        "de": "Zürich",
+        "fr": "Zurich",
+        "it": "Zurigo"
     }
 }

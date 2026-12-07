@@ -22,13 +22,17 @@ Alle Karteneinstellungen stehen direkt oben in `src/MapView.tsx`:
 -   `layerId`: Layernummer innerhalb des Items, meist `0`.
 -   `center`, `zoom`, `basemap`: Kartenausschnitt und Hintergrundkarte.
     Koordinaten als `[Längengrad, Breitengrad]` angeben.
--   `popupTitle`, `popupFields`: Titel und Felder des Popups.
--   `categoryRenderer`: Farben für `category` (`cat1`, `cat2`, `cat3`); sonst grau.
--   `showEditor`, `editorFields`: Editor einblenden und Formularfelder festlegen.
+-   `popupTitle`: Titel des Popups.
+-   `categoryRenderer`: Farben je Brutstättentyp (`breedingSite`); ohne Angabe grau.
+-   `showEditor`: Editor und GPS-Schaltfläche einblenden.
 -   `showTimeBar`: Zeitschieber einblenden.
 
+Das Meldeformular (Editor und Popup) steht in `src/formConfig.ts`, siehe
+[Meldeformular](#meldeformular).
+
 Feldnamen müssen den tatsächlichen Namen im Layer entsprechen, nicht den Aliasnamen.
-Der Beispiellayer verwendet `name`, `description`, `category` und `dateObservation`.
+Das Formular verwendet `name`, `description`, `dateObservation` und die Felder aus
+`arcgis/layer-fields.json`.
 
 Der Layer muss öffentlich freigegeben sein. Der Editor (Stiftsymbol oben rechts)
 speichert direkt in ArcGIS Online. Bearbeiten und Löschen sind nur gemäss den
@@ -70,10 +74,60 @@ Die `labelKey`-Einträge in `src/MapView.tsx` verweisen auf diese Schlüssel.
 ArcGIS übersetzt seine Bedienelemente selbst; gespeicherte Daten und Feldnamen
 werden nicht übersetzt. Weitere Sprachen in `src/i18n.tsx` registrieren.
 
+## Meldeformular
+
+Über das Stiftsymbol (oben rechts) erfassen Nutzende neue Einträge. Das Formular hat vier
+aufklappbare Abschnitte:
+
+1. **Neuer Punkt:** Name/Organisation/Schule, Datum und Uhrzeit, Kanton, Sichtungsgemeinde,
+   Sichtungsadresse, Kommentare. Den Standort auf der Karte setzen oder die Schaltfläche
+   **Neuer Punkt an meinem Standort (GPS)** oben links verwenden.
+2. **Brutstätten:** Art der Brutstätte (Auswahlliste) und ob sie entfernt/geleert/abgedeckt
+   wurde.
+3. **Eifallen:** Aufstell- und Einsammeldatum, daraus berechnete Expositionsdauer, Zustand
+   der Falle, Eier gefunden (Ja/Nein). Bei «Ja» erscheinen Anzahl Eier (Aedes, Anopheles,
+   Culex) und ein Foto-Upload.
+4. **Adulte Mücken:** Aufstell- und Einsammeldatum, berechnete Fangdauer, Mücken gefunden
+   (Ja/Nein). Bei «Ja» erscheinen Anzahl Aedes albopictus und Aedes japonicus und ein
+   Foto-Upload.
+
+Abschnitte, Felder, Auswahllisten und Pflichtfelder werden in `src/formConfig.ts`
+festgelegt. Die Texte der Auswahllisten stehen in `src/translations.json` und erscheinen
+in der gewählten Sprache. In ArcGIS werden nur die Codes gespeichert (z. B. `flowerPot`,
+`yes`). Fotos werden als Anhänge mit dem Stichwort `eggs` bzw. `adults` gespeichert.
+
+### Felder im ArcGIS-Layer anlegen (einmalig)
+
+Die neuen Felder müssen im Feature-Layer existieren, sonst kann ArcGIS sie nicht speichern.
+Fehlende Felder blendet die App im Formular aus und nennt sie oben in der Karte.
+Die Felddefinitionen stehen in `arcgis/layer-fields.json`.
+
+**Variante A – alle Felder auf einmal (REST-Admin):**
+
+1. In ArcGIS Online als Besitzer:in des Layers anmelden.
+2. Die Admin-Adresse des Layers öffnen, für den Beispiellayer:
+   `https://services4.arcgis.com/T6ikGXCqPpu6vwwI/arcgis/rest/admin/services/ExampleData/FeatureServer/0/addToDefinition`
+3. Den Inhalt von `arcgis/layer-fields.json` in das Feld **addToDefinition** kopieren
+   und **Add To Layer Definition** klicken.
+
+**Variante B – von Hand:** Auf der Elementseite des Layers unter
+**Daten → Felder → Feld hinzufügen** jedes Feld aus `arcgis/layer-fields.json` mit
+gleichem Namen und Typ anlegen (`esriFieldTypeString` = Text, `esriFieldTypeDate` =
+Datum, `esriFieldTypeInteger` = Ganzzahl). Listen müssen dabei nicht angelegt werden;
+die App bringt sie mit.
+
+Ausserdem in den Einstellungen des Layers prüfen: Bearbeitung aktiviert (Hinzufügen und
+Aktualisieren), Anlagen aktiviert (für Fotos) und Freigabe für die Zielgruppe.
+
+**Später: Koreanische Buschmücke.** Feld `adultsKoreicus` (Ganzzahl) im Layer anlegen
+und in `src/formConfig.ts` die Zeile mit `adultsKoreicus` einkommentieren.
+
 ## Wichtige Dateien
 
 ```text
 src/MapView.tsx      Einstellungen, Layer und Kartenkomponenten in TSX
+src/formConfig.ts    Meldeformular: Abschnitte, Felder, Auswahllisten
+arcgis/              Felder, die im ArcGIS-Layer angelegt werden müssen
 src/App.tsx          Seitenaufbau
 src/styles.css      Gestaltung
 src/index.tsx       Einstiegspunkt
@@ -93,8 +147,8 @@ ArcGIS-Pakete sind auf 5.2.11 festgelegt, damit Aktualisierungen bewusst erfolge
 
 ## Kreisdiagramm
 
-Unten rechts zeigt die ArcGIS-Chart-Komponente die Verteilung von `category`
-mit den Kartenfarben. Eine Auswahl im Editor (Punkt, Rechteck oder Lasso)
+Unten rechts zeigt die ArcGIS-Chart-Komponente die Verteilung der Brutstättentypen
+(`breedingSite`) mit den Kartenfarben. Eine Auswahl im Editor (Punkt, Rechteck oder Lasso)
 filtert das Diagramm auf die ausgewählten Beobachtungen. Ohne Auswahl zeigt es
 alle Beobachtungen im aktuellen Datumsfilter. Die Auswahl wird über den
 ArcGIS SelectionManager geteilt; die Aggregation übernimmt ArcGIS Charts.

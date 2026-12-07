@@ -1,0 +1,382 @@
+{
+    "fields": [
+        {
+            "name": "canton",
+            "type": "esriFieldTypeString",
+            "alias": "Kanton",
+            "length": 2,
+            "nullable": true,
+            "editable": true,
+            "domain": {
+                "type": "codedValue",
+                "name": "Tigermuecke_canton",
+                "codedValues": [
+                    {
+                        "name": "Aargau",
+                        "code": "AG"
+                    },
+                    {
+                        "name": "Appenzell Innerrhoden",
+                        "code": "AI"
+                    },
+                    {
+                        "name": "Appenzell Ausserrhoden",
+                        "code": "AR"
+                    },
+                    {
+                        "name": "Bern",
+                        "code": "BE"
+                    },
+                    {
+                        "name": "Basel-Landschaft",
+                        "code": "BL"
+                    },
+                    {
+                        "name": "Basel-Stadt",
+                        "code": "BS"
+                    },
+                    {
+                        "name": "Freiburg",
+                        "code": "FR"
+                    },
+                    {
+                        "name": "Genf",
+                        "code": "GE"
+                    },
+                    {
+                        "name": "Glarus",
+                        "code": "GL"
+                    },
+                    {
+                        "name": "Graubünden",
+                        "code": "GR"
+                    },
+                    {
+                        "name": "Jura",
+                        "code": "JU"
+                    },
+                    {
+                        "name": "Luzern",
+                        "code": "LU"
+                    },
+                    {
+                        "name": "Neuenburg",
+                        "code": "NE"
+                    },
+                    {
+                        "name": "Nidwalden",
+                        "code": "NW"
+                    },
+                    {
+                        "name": "Obwalden",
+                        "code": "OW"
+                    },
+                    {
+                        "name": "St. Gallen",
+                        "code": "SG"
+                    },
+                    {
+                        "name": "Schaffhausen",
+                        "code": "SH"
+                    },
+                    {
+                        "name": "Solothurn",
+                        "code": "SO"
+                    },
+                    {
+                        "name": "Schwyz",
+                        "code": "SZ"
+                    },
+                    {
+                        "name": "Thurgau",
+                        "code": "TG"
+                    },
+                    {
+                        "name": "Tessin",
+                        "code": "TI"
+                    },
+                    {
+                        "name": "Uri",
+                        "code": "UR"
+                    },
+                    {
+                        "name": "Waadt",
+                        "code": "VD"
+                    },
+                    {
+                        "name": "Wallis",
+                        "code": "VS"
+                    },
+                    {
+                        "name": "Zug",
+                        "code": "ZG"
+                    },
+                    {
+                        "name": "Zürich",
+                        "code": "ZH"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "municipality",
+            "type": "esriFieldTypeString",
+            "alias": "Sichtungsgemeinde",
+            "length": 100,
+            "nullable": true,
+            "editable": true,
+            "domain": null
+        },
+        {
+            "name": "address",
+            "type": "esriFieldTypeString",
+            "alias": "Sichtungsadresse",
+            "length": 255,
+            "nullable": true,
+            "editable": true,
+            "domain": null
+        },
+        {
+            "name": "breedingSite",
+            "type": "esriFieldTypeString",
+            "alias": "Was für eine Brutstätte?",
+            "length": 20,
+            "nullable": true,
+            "editable": true,
+            "domain": {
+                "type": "codedValue",
+                "name": "Tigermuecke_breedingSite",
+                "codedValues": [
+                    {
+                        "name": "Blumentopf",
+                        "code": "flowerPot"
+                    },
+                    {
+                        "name": "Regentonne",
+                        "code": "rainBarrel"
+                    },
+                    {
+                        "name": "Vogelbad oder Giesskanne",
+                        "code": "birdBath"
+                    },
+                    {
+                        "name": "Verstopfte Dachrinne",
+                        "code": "gutter"
+                    },
+                    {
+                        "name": "Becher und Reifen",
+                        "code": "cupsTyres"
+                    },
+                    {
+                        "name": "Abflussrohr oder Schacht/Dohle",
+                        "code": "drain"
+                    },
+                    {
+                        "name": "Loch in Mauer",
+                        "code": "wallHole"
+                    },
+                    {
+                        "name": "Plastikplane oder Abdeckung",
+                        "code": "tarp"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "breedingSiteAction",
+            "type": "esriFieldTypeString",
+            "alias": "Brutstätte entfernt / geleert / abgedeckt",
+            "length": 20,
+            "nullable": true,
+            "editable": true,
+            "domain": {
+                "type": "codedValue",
+                "name": "Tigermuecke_breedingSiteAction",
+                "codedValues": [
+                    {
+                        "name": "Ja",
+                        "code": "yes"
+                    },
+                    {
+                        "name": "Nein",
+                        "code": "no"
+                    },
+                    {
+                        "name": "Nicht möglich",
+                        "code": "notPossible"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "eggTrapStart",
+            "type": "esriFieldTypeDate",
+            "alias": "Eifalle Aufstelldatum",
+            "length": 8,
+            "nullable": true,
+            "editable": true,
+            "domain": null
+        },
+        {
+            "name": "eggTrapEnd",
+            "type": "esriFieldTypeDate",
+            "alias": "Eifalle Einsammeldatum",
+            "length": 8,
+            "nullable": true,
+            "editable": true,
+            "domain": null
+        },
+        {
+            "name": "eggTrapDays",
+            "type": "esriFieldTypeInteger",
+            "alias": "Expositionsdauer (Tage)",
+            "nullable": true,
+            "editable": true,
+            "domain": null
+        },
+        {
+            "name": "eggTrapCondition",
+            "type": "esriFieldTypeString",
+            "alias": "Zustand der Falle",
+            "length": 20,
+            "nullable": true,
+            "editable": true,
+            "domain": {
+                "type": "codedValue",
+                "name": "Tigermuecke_eggTrapCondition",
+                "codedValues": [
+                    {
+                        "name": "In Ordnung",
+                        "code": "ok"
+                    },
+                    {
+                        "name": "Ausgetrocknet",
+                        "code": "driedOut"
+                    },
+                    {
+                        "name": "Umgekippt",
+                        "code": "tippedOver"
+                    },
+                    {
+                        "name": "Verschwunden",
+                        "code": "missing"
+                    },
+                    {
+                        "name": "Anderes (siehe Kommentare)",
+                        "code": "other"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "eggsFound",
+            "type": "esriFieldTypeString",
+            "alias": "Eier gefunden",
+            "length": 10,
+            "nullable": true,
+            "editable": true,
+            "domain": {
+                "type": "codedValue",
+                "name": "Tigermuecke_eggsFound",
+                "codedValues": [
+                    {
+                        "name": "Ja",
+                        "code": "yes"
+                    },
+                    {
+                        "name": "Nein",
+                        "code": "no"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "eggsAedes",
+            "type": "esriFieldTypeInteger",
+            "alias": "Eier Aedes",
+            "nullable": true,
+            "editable": true,
+            "domain": null
+        },
+        {
+            "name": "eggsAnopheles",
+            "type": "esriFieldTypeInteger",
+            "alias": "Eier Anopheles",
+            "nullable": true,
+            "editable": true,
+            "domain": null
+        },
+        {
+            "name": "eggsCulex",
+            "type": "esriFieldTypeInteger",
+            "alias": "Eier Culex",
+            "nullable": true,
+            "editable": true,
+            "domain": null
+        },
+        {
+            "name": "adultTrapStart",
+            "type": "esriFieldTypeDate",
+            "alias": "Mückenfalle Aufstelldatum",
+            "length": 8,
+            "nullable": true,
+            "editable": true,
+            "domain": null
+        },
+        {
+            "name": "adultTrapEnd",
+            "type": "esriFieldTypeDate",
+            "alias": "Mückenfalle Einsammeldatum",
+            "length": 8,
+            "nullable": true,
+            "editable": true,
+            "domain": null
+        },
+        {
+            "name": "adultTrapDays",
+            "type": "esriFieldTypeInteger",
+            "alias": "Fangdauer (Tage)",
+            "nullable": true,
+            "editable": true,
+            "domain": null
+        },
+        {
+            "name": "adultsFound",
+            "type": "esriFieldTypeString",
+            "alias": "Adulte Mücken in Falle gefunden",
+            "length": 10,
+            "nullable": true,
+            "editable": true,
+            "domain": {
+                "type": "codedValue",
+                "name": "Tigermuecke_adultsFound",
+                "codedValues": [
+                    {
+                        "name": "Ja",
+                        "code": "yes"
+                    },
+                    {
+                        "name": "Nein",
+                        "code": "no"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "adultsAlbopictus",
+            "type": "esriFieldTypeInteger",
+            "alias": "Adulte Aedes albopictus",
+            "nullable": true,
+            "editable": true,
+            "domain": null
+        },
+        {
+            "name": "adultsJaponicus",
+            "type": "esriFieldTypeInteger",
+            "alias": "Adulte Aedes japonicus",
+            "nullable": true,
+            "editable": true,
+            "domain": null
+        }
+    ]
+}

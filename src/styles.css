@@ -140,3 +140,32 @@ arcgis-editor {
         margin-bottom: 65px;
     }
 }
+
+/* Status box: normal message plus an optional warning about missing layer fields. */
+.map-status p {
+    margin: 0;
+}
+.map-status .map-status-warning {
+    margin-top: 6px;
+    color: #8a4b00;
+}
+
+/* Button below the map controls: start a new entry at the GPS position. */
+.gps-entry-button {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 4px;
+    background: #0072b2;
+    color: white;
+    font: inherit;
+    font-size: 13px;
+    box-shadow: 0 1px 5px #0003;
+    cursor: pointer;
+}
+.gps-entry-button:hover {
+    background: #005a8c;
+}
+.gps-entry-button:focus-visible {
+    outline: 2px solid #243746;
+    outline-offset: 2px;
+}
