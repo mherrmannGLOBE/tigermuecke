@@ -71,29 +71,11 @@
         "fr": "Afficher la légende",
         "it": "Mostra legenda"
     },
-    "editObservations": {
-        "en": "Add or edit entries",
-        "de": "Eintrag hinzufügen oder bearbeiten",
-        "fr": "Ajouter ou modifier une saisie",
-        "it": "Aggiungi o modifica una segnalazione"
-    },
     "collapse": {
         "en": "Collapse",
         "de": "Einklappen",
         "fr": "Réduire",
         "it": "Comprimi"
-    },
-    "name": {
-        "en": "Name",
-        "de": "Name",
-        "fr": "Nom",
-        "it": "Nome"
-    },
-    "description": {
-        "en": "Description",
-        "de": "Beschreibung",
-        "fr": "Description",
-        "it": "Descrizione"
     },
     "chartTitle": {
         "en": "Breeding sites by type",
@@ -102,16 +84,10 @@
         "it": "Focolai larvali per tipo"
     },
     "chartAll": {
-        "en": "All observations · current date filter",
-        "de": "Alle Beobachtungen · aktueller Datumsfilter",
-        "fr": "Toutes les observations · filtre de dates actuel",
-        "it": "Tutte le osservazioni · filtro date attuale"
-    },
-    "chartSelected": {
-        "en": "{count} selected observations",
-        "de": "{count} ausgewählte Beobachtungen",
-        "fr": "{count} observations sélectionnées",
-        "it": "{count} osservazioni selezionate"
+        "en": "All entries in the selected period",
+        "de": "Alle Einträge im gewählten Zeitraum",
+        "fr": "Toutes les saisies de la période choisie",
+        "it": "Tutte le segnalazioni nel periodo scelto"
     },
     "chartError": {
         "en": "Could not load the chart.",
@@ -126,10 +102,10 @@
         "it": "1. Nuovo punto"
     },
     "sectionGeneralHint": {
-        "en": "Location: click the map, or use the \"New entry at my location (GPS)\" button.",
-        "de": "Standort: auf der Karte setzen oder die Schaltfläche «Neuer Punkt an meinem Standort (GPS)» verwenden.",
-        "fr": "Emplacement : cliquez sur la carte ou utilisez le bouton « Nouveau point à ma position (GPS) ».",
-        "it": "Posizione: clicca sulla mappa oppure usa il pulsante «Nuovo punto alla mia posizione (GPS)»."
+        "en": "Fields marked * are required.",
+        "de": "Mit * markierte Felder sind Pflichtfelder.",
+        "fr": "Les champs marqués * sont obligatoires.",
+        "it": "I campi contrassegnati con * sono obbligatori."
     },
     "reporter": {
         "en": "Name, organisation or school",
@@ -419,29 +395,11 @@
         "fr": "Photos des moustiques",
         "it": "Foto delle zanzare"
     },
-    "gpsButton": {
-        "en": "New entry at my location (GPS)",
-        "de": "Neuer Punkt an meinem Standort (GPS)",
-        "fr": "Nouveau point à ma position (GPS)",
-        "it": "Nuovo punto alla mia posizione (GPS)"
-    },
-    "gpsButtonHint": {
-        "en": "Uses your device location and opens the form.",
-        "de": "Verwendet den Standort Ihres Geräts und öffnet das Formular.",
-        "fr": "Utilise la position de votre appareil et ouvre le formulaire.",
-        "it": "Usa la posizione del dispositivo e apre il modulo."
-    },
     "gpsLocating": {
         "en": "Finding your location…",
         "de": "Standort wird ermittelt…",
         "fr": "Recherche de votre position…",
         "it": "Ricerca della posizione…"
-    },
-    "gpsReady": {
-        "en": "Point placed at your location. Fill in the form and save.",
-        "de": "Punkt an Ihrem Standort gesetzt. Formular ausfüllen und speichern.",
-        "fr": "Point placé à votre position. Remplissez le formulaire et enregistrez.",
-        "it": "Punto posizionato. Compila il modulo e salva."
     },
     "gpsError": {
         "en": "Location not available. Allow location access or place the point on the map.",
@@ -454,12 +412,6 @@
         "de": "Dieser Browser kann keinen Standort liefern. Punkt auf der Karte setzen.",
         "fr": "Ce navigateur ne fournit pas de position. Placez le point sur la carte.",
         "it": "Questo browser non fornisce la posizione. Posiziona il punto sulla mappa."
-    },
-    "missingFields": {
-        "en": "These fields are missing in the ArcGIS layer and are hidden in the form:",
-        "de": "Diese Felder fehlen im ArcGIS-Layer und werden im Formular ausgeblendet:",
-        "fr": "Ces champs manquent dans la couche ArcGIS et sont masqués dans le formulaire :",
-        "it": "Questi campi mancano nel layer ArcGIS e sono nascosti nel modulo:"
     },
     "cantonAG": {
         "en": "Aargau",
@@ -616,5 +568,203 @@
         "de": "Zürich",
         "fr": "Zurich",
         "it": "Zurigo"
+    },
+    "newEntry": {
+        "en": "New entry",
+        "de": "Neuer Punkt",
+        "fr": "Nouveau point",
+        "it": "Nuovo punto"
+    },
+    "editEntry": {
+        "en": "Edit entry",
+        "de": "Eintrag bearbeiten",
+        "fr": "Modifier la saisie",
+        "it": "Modifica segnalazione"
+    },
+    "stepOf": {
+        "en": "Step {n} of {total}",
+        "de": "Schritt {n} von {total}",
+        "fr": "Étape {n} sur {total}",
+        "it": "Passo {n} di {total}"
+    },
+    "steps": {
+        "en": "Steps",
+        "de": "Schritte",
+        "fr": "Étapes",
+        "it": "Passi"
+    },
+    "close": {
+        "en": "Close",
+        "de": "Schliessen",
+        "fr": "Fermer",
+        "it": "Chiudi"
+    },
+    "location": {
+        "en": "Location",
+        "de": "Standort",
+        "fr": "Emplacement",
+        "it": "Posizione"
+    },
+    "locationNotSet": {
+        "en": "No location chosen yet.",
+        "de": "Noch kein Standort gewählt.",
+        "fr": "Aucun emplacement choisi.",
+        "it": "Nessuna posizione scelta."
+    },
+    "locationSet": {
+        "en": "✓ Location set (orange point on the map)",
+        "de": "✓ Standort gesetzt (oranger Punkt auf der Karte)",
+        "fr": "✓ Emplacement défini (point orange sur la carte)",
+        "it": "✓ Posizione impostata (punto arancione sulla mappa)"
+    },
+    "locationMissing": {
+        "en": "Please choose a location.",
+        "de": "Bitte einen Standort wählen.",
+        "fr": "Veuillez choisir un emplacement.",
+        "it": "Scegli una posizione."
+    },
+    "pickOnMap": {
+        "en": "Choose on map",
+        "de": "Auf Karte wählen",
+        "fr": "Choisir sur la carte",
+        "it": "Scegli sulla mappa"
+    },
+    "useGps": {
+        "en": "Use GPS",
+        "de": "GPS verwenden",
+        "fr": "Utiliser le GPS",
+        "it": "Usa il GPS"
+    },
+    "pickHint": {
+        "en": "Click or tap the map where you made the observation.",
+        "de": "Klicken oder tippen Sie auf der Karte an die Stelle der Beobachtung.",
+        "fr": "Cliquez ou touchez la carte à l’endroit de l’observation.",
+        "it": "Clicca o tocca la mappa nel punto dell’osservazione."
+    },
+    "backToForm": {
+        "en": "Back to the form",
+        "de": "Zurück zum Formular",
+        "fr": "Retour au formulaire",
+        "it": "Torna al modulo"
+    },
+    "requiredMissing": {
+        "en": "Please fill in this field.",
+        "de": "Bitte dieses Feld ausfüllen.",
+        "fr": "Veuillez remplir ce champ.",
+        "it": "Compila questo campo."
+    },
+    "countInvalid": {
+        "en": "Please enter a whole number of 0 or more.",
+        "de": "Bitte eine ganze Zahl ab 0 eingeben.",
+        "fr": "Veuillez saisir un nombre entier de 0 ou plus.",
+        "it": "Inserisci un numero intero pari o superiore a 0."
+    },
+    "endBeforeStart": {
+        "en": "The collection date is before the set-up date.",
+        "de": "Das Einsammeldatum liegt vor dem Aufstelldatum.",
+        "fr": "La date de relève précède la date de pose.",
+        "it": "La data di raccolta è precedente alla data di posa."
+    },
+    "chooseOption": {
+        "en": "Please choose…",
+        "de": "Bitte wählen…",
+        "fr": "Veuillez choisir…",
+        "it": "Seleziona…"
+    },
+    "addPhotos": {
+        "en": "+ Add photos",
+        "de": "+ Fotos hinzufügen",
+        "fr": "+ Ajouter des photos",
+        "it": "+ Aggiungi foto"
+    },
+    "removePhoto": {
+        "en": "Remove",
+        "de": "Entfernen",
+        "fr": "Retirer",
+        "it": "Rimuovi"
+    },
+    "photoSaved": {
+        "en": "Saved",
+        "de": "Gespeichert",
+        "fr": "Enregistrée",
+        "it": "Salvata"
+    },
+    "next": {
+        "en": "Next",
+        "de": "Weiter",
+        "fr": "Suivant",
+        "it": "Avanti"
+    },
+    "back": {
+        "en": "Back",
+        "de": "Zurück",
+        "fr": "Retour",
+        "it": "Indietro"
+    },
+    "cancel": {
+        "en": "Cancel",
+        "de": "Abbrechen",
+        "fr": "Annuler",
+        "it": "Annulla"
+    },
+    "save": {
+        "en": "Save",
+        "de": "Speichern",
+        "fr": "Enregistrer",
+        "it": "Salva"
+    },
+    "saveNow": {
+        "en": "Save now (skip remaining steps)",
+        "de": "Jetzt speichern (restliche Schritte überspringen)",
+        "fr": "Enregistrer maintenant (sauter les étapes restantes)",
+        "it": "Salva ora (salta i passi rimanenti)"
+    },
+    "saving": {
+        "en": "Saving…",
+        "de": "Wird gespeichert…",
+        "fr": "Enregistrement…",
+        "it": "Salvataggio…"
+    },
+    "delete": {
+        "en": "Delete",
+        "de": "Löschen",
+        "fr": "Supprimer",
+        "it": "Elimina"
+    },
+    "confirmDelete": {
+        "en": "Delete this entry permanently?",
+        "de": "Diesen Eintrag endgültig löschen?",
+        "fr": "Supprimer définitivement cette saisie ?",
+        "it": "Eliminare definitivamente questa segnalazione?"
+    },
+    "savedNew": {
+        "en": "Saved. Thank you for your report!",
+        "de": "Gespeichert. Danke für Ihre Meldung!",
+        "fr": "Enregistré. Merci pour votre signalement !",
+        "it": "Salvato. Grazie per la segnalazione!"
+    },
+    "savedEdit": {
+        "en": "Changes saved.",
+        "de": "Änderungen gespeichert.",
+        "fr": "Modifications enregistrées.",
+        "it": "Modifiche salvate."
+    },
+    "deleted": {
+        "en": "Entry deleted.",
+        "de": "Eintrag gelöscht.",
+        "fr": "Saisie supprimée.",
+        "it": "Segnalazione eliminata."
+    },
+    "saveError": {
+        "en": "Could not save. Check the connection and try again.",
+        "de": "Speichern nicht möglich. Verbindung prüfen und erneut versuchen.",
+        "fr": "Enregistrement impossible. Vérifiez la connexion et réessayez.",
+        "it": "Salvataggio non riuscito. Controlla la connessione e riprova."
+    },
+    "missingFieldsPanel": {
+        "en": "Some questions are hidden because these fields do not exist in the ArcGIS layer yet (see README):",
+        "de": "Einige Fragen sind ausgeblendet, weil diese Felder im ArcGIS-Layer noch fehlen (siehe README):",
+        "fr": "Certaines questions sont masquées car ces champs n’existent pas encore dans la couche ArcGIS (voir README) :",
+        "it": "Alcune domande sono nascoste perché questi campi non esistono ancora nel layer ArcGIS (vedi README):"
     }
 }

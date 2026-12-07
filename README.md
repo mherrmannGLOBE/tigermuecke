@@ -1,7 +1,7 @@
 # GLOBE ArcGIS Boilerplate
 
 Einfache Kartenanwendung mit React 19, TypeScript und ArcGIS Maps SDK 5.2.11: Popups, Legende,
-Zeitschieber, Editor und Standortsuche. Die Daten liegen in ArcGIS Online.
+Zeitschieber, Meldeformular und Standortsuche. Die Daten liegen in ArcGIS Online.
 
 ## Lokal starten
 
@@ -24,17 +24,17 @@ Alle Karteneinstellungen stehen direkt oben in `src/MapView.tsx`:
     Koordinaten als `[Längengrad, Breitengrad]` angeben.
 -   `popupTitle`: Titel des Popups.
 -   `categoryRenderer`: Farben je Brutstättentyp (`breedingSite`); ohne Angabe grau.
--   `showEditor`: Editor und GPS-Schaltfläche einblenden.
+-   `allowEntries`: Schaltfläche «Neuer Punkt» und «Eintrag bearbeiten» im Popup einblenden.
 -   `showTimeBar`: Zeitschieber einblenden.
 
-Das Meldeformular (Editor und Popup) steht in `src/formConfig.ts`, siehe
+Das Meldeformular (Fragen und Popup) steht in `src/formConfig.ts`, siehe
 [Meldeformular](#meldeformular).
 
 Feldnamen müssen den tatsächlichen Namen im Layer entsprechen, nicht den Aliasnamen.
 Das Formular verwendet `name`, `description`, `dateObservation` und die Felder aus
 `arcgis/layer-fields.json`.
 
-Der Layer muss öffentlich freigegeben sein. Der Editor (Stiftsymbol oben rechts)
+Der Layer muss öffentlich freigegeben sein. Das Meldeformular
 speichert direkt in ArcGIS Online. Bearbeiten und Löschen sind nur gemäss den
 Layer-Berechtigungen möglich. Eine Anmeldung ist nicht eingebaut.
 
@@ -46,8 +46,8 @@ im Beispiel für `dateObservation`. Ein Datumsfeld allein genügt nicht.
 Die Sprachauswahl oben rechts bietet Deutsch, Englisch, Französisch und Italienisch.
 Die Auswahl wird lokal gespeichert; beim ersten Besuch gilt die Browsersprache
 (sonst Englisch). Kartenausschnitt und Datumsfilter bleiben beim Sprachwechsel erhalten.
-Die Kartenkomponenten folgen der Sprache der Seite. Laufende Editor-Eingaben
-vor einem Sprachwechsel speichern.
+Die Kartenkomponenten folgen der Sprache der Seite. Eingaben im offenen Formular
+bleiben beim Sprachwechsel erhalten.
 
 Alle Texte stehen in `src/translations.json`. Jeder Schlüssel enthält die
 Übersetzungen für `en`, `de`, `fr` und `it`, zum Beispiel:
@@ -76,12 +76,15 @@ werden nicht übersetzt. Weitere Sprachen in `src/i18n.tsx` registrieren.
 
 ## Meldeformular
 
-Über das Stiftsymbol (oben rechts) erfassen Nutzende neue Einträge. Das Formular hat vier
-aufklappbare Abschnitte:
+Die grosse Schaltfläche **+ Neuer Punkt** auf der Karte öffnet rechts ein Formular
+(auf dem Handy bildschirmfüllend). Bestehende Einträge öffnet man über den Punkt auf der
+Karte und **Eintrag bearbeiten** im Popup; dort lassen sie sich auch löschen.
+Das Formular (`src/EntryPanel.tsx`) führt in vier Schritten mit **Weiter** und **Zurück**
+durch die Fragen, mit grossen Eingabefeldern und Auswahl-Schaltflächen:
 
-1. **Neuer Punkt:** Name/Organisation/Schule, Datum und Uhrzeit, Kanton, Sichtungsgemeinde,
-   Sichtungsadresse, Kommentare. Den Standort auf der Karte setzen oder die Schaltfläche
-   **Neuer Punkt an meinem Standort (GPS)** oben links verwenden.
+1. **Neuer Punkt:** Standort (**Auf Karte wählen** oder **GPS verwenden**),
+   Name/Organisation/Schule, Datum und Uhrzeit, Kanton, Sichtungsgemeinde,
+   Sichtungsadresse, Kommentare. Standort, Name und Datum sind Pflichtfelder.
 2. **Brutstätten:** Art der Brutstätte (Auswahlliste) und ob sie entfernt/geleert/abgedeckt
    wurde.
 3. **Eifallen:** Aufstell- und Einsammeldatum, daraus berechnete Expositionsdauer, Zustand
@@ -127,6 +130,7 @@ und in `src/formConfig.ts` die Zeile mit `adultsKoreicus` einkommentieren.
 ```text
 src/MapView.tsx      Einstellungen, Layer und Kartenkomponenten in TSX
 src/formConfig.ts    Meldeformular: Abschnitte, Felder, Auswahllisten
+src/EntryPanel.tsx   Meldeformular: Darstellung, Speichern, Fotos
 arcgis/              Felder, die im ArcGIS-Layer angelegt werden müssen
 src/App.tsx          Seitenaufbau
 src/styles.css      Gestaltung
@@ -137,7 +141,7 @@ webpack.config.js   Build und Entwicklungsserver
 ## Kartenkomponenten in TSX
 
 Die Bedienelemente stehen als Web Components direkt im JSX, zum Beispiel
-`<arcgis-zoom />`, `<arcgis-editor />` und `<arcgis-legend />` innerhalb von
+`<arcgis-zoom />`, `<arcgis-popup />` und `<arcgis-legend />` innerhalb von
 `<arcgis-map>`. React 19 unterstützt diese Elemente ohne React-Wrapper.
 Die Imports am Anfang der Datei registrieren die verwendeten Komponenten.
 
@@ -148,10 +152,8 @@ ArcGIS-Pakete sind auf 5.2.11 festgelegt, damit Aktualisierungen bewusst erfolge
 ## Kreisdiagramm
 
 Unten rechts zeigt die ArcGIS-Chart-Komponente die Verteilung der Brutstättentypen
-(`breedingSite`) mit den Kartenfarben. Eine Auswahl im Editor (Punkt, Rechteck oder Lasso)
-filtert das Diagramm auf die ausgewählten Beobachtungen. Ohne Auswahl zeigt es
-alle Beobachtungen im aktuellen Datumsfilter. Die Auswahl wird über den
-ArcGIS SelectionManager geteilt; die Aggregation übernimmt ArcGIS Charts.
+(`breedingSite`) mit den Kartenfarben, für alle Einträge im aktuellen Datumsfilter.
+Die Aggregation übernimmt ArcGIS Charts.
 
 ## Prüfen und bauen
 

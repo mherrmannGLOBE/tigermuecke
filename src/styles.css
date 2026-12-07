@@ -25,10 +25,16 @@ h1 {
     margin: 0;
     font-size: 14px;
 }
+/* Map on the left, entry form panel on the right when it is open. */
 .map-section {
-    position: relative;
+    display: flex;
     flex: 1;
     min-height: 0;
+}
+.map-area {
+    position: relative;
+    flex: 1;
+    min-width: 0;
 }
 arcgis-map {
     width: 100%;
@@ -130,42 +136,415 @@ arcgis-time-bar {
     }
 }
 
-/* Leave room for the chart below the Editor when both panels are open. */
-arcgis-editor {
-    max-height: max(180px, calc(100dvh - 470px));
-    overflow: auto;
-}
 @media (max-width: 700px) {
     .category-chart {
         margin-bottom: 65px;
     }
 }
 
-/* Status box: normal message plus an optional warning about missing layer fields. */
-.map-status p {
-    margin: 0;
-}
-.map-status .map-status-warning {
-    margin-top: 6px;
-    color: #8a4b00;
+.map-status-success {
+    color: #1a6324;
+    font-weight: bold;
 }
 
-/* Button below the map controls: start a new entry at the GPS position. */
-.gps-entry-button {
-    padding: 6px 10px;
+/* Large "New entry" button on the map. */
+.new-entry-button {
+    position: absolute;
+    top: 64px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 52px;
+    padding: 12px 24px;
     border: none;
-    border-radius: 4px;
+    border-radius: 999px;
     background: #0072b2;
     color: white;
     font: inherit;
-    font-size: 13px;
-    box-shadow: 0 1px 5px #0003;
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow: 0 2px 10px #0004;
     cursor: pointer;
 }
-.gps-entry-button:hover {
+.new-entry-button span {
+    font-size: 26px;
+    line-height: 1;
+}
+.new-entry-button:hover {
     background: #005a8c;
 }
-.gps-entry-button:focus-visible {
-    outline: 2px solid #243746;
+.new-entry-button:focus-visible {
+    outline: 3px solid #243746;
+    outline-offset: 3px;
+}
+
+/* ---- Entry form panel (src/EntryPanel.tsx) ---- */
+.entry-panel {
+    display: flex;
+    flex-direction: column;
+    width: min(480px, 45vw);
+    flex: none;
+    background: white;
+    border-left: 1px solid #dce3e8;
+    font-size: 17px;
+}
+.entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px 22px 12px;
+    border-bottom: 1px solid #dce3e8;
+}
+.entry-header h2 {
+    margin: 0;
+    font-size: 24px;
+}
+.entry-header p {
+    margin: 4px 0 0;
+    font-size: 15px;
+    color: #526472;
+}
+.entry-close {
+    width: 48px;
+    height: 48px;
+    flex: none;
+    border: 1px solid #c9d3da;
+    border-radius: 50%;
+    background: white;
+    color: inherit;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+}
+.entry-close:hover {
+    background: #f1f5f8;
+}
+
+/* Step navigation: 1 2 3 4 */
+.entry-steps {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 6px;
+    padding: 12px 22px;
+    border-bottom: 1px solid #dce3e8;
+}
+.entry-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 2px;
+    border: none;
+    background: none;
+    color: #526472;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+.entry-step-number {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid #c9d3da;
+    font-size: 16px;
+    font-weight: bold;
+}
+.entry-step[aria-current='step'] {
+    color: #0072b2;
+    font-weight: bold;
+}
+.entry-step[aria-current='step'] .entry-step-number {
+    border-color: #0072b2;
+    background: #0072b2;
+    color: white;
+}
+.entry-step-label {
+    text-align: center;
+    line-height: 1.2;
+}
+
+.entry-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 22px 28px;
+}
+.entry-body h3 {
+    margin: 0 0 6px;
+    font-size: 21px;
+}
+.entry-section-hint {
+    margin: 0 0 18px;
+    color: #526472;
+}
+.entry-notice {
+    margin-bottom: 20px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: #fff4e0;
+    color: #6b3d00;
+    font-size: 15px;
+}
+.entry-notice code {
+    word-break: break-word;
+}
+
+/* One question */
+.entry-field {
+    margin: 0 0 22px;
+    padding: 0;
+    border: none;
+    min-width: 0;
+}
+.entry-label {
+    display: block;
+    margin-bottom: 8px;
+    padding: 0;
+    font-weight: bold;
+}
+.entry-required {
+    color: #b42318;
+}
+.entry-hint {
+    margin: -2px 0 8px;
+    font-size: 15px;
+    color: #526472;
+}
+.entry-error {
+    margin: 8px 0 0;
+    font-size: 15px;
+    font-weight: bold;
+    color: #b42318;
+}
+.entry-input {
+    display: block;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 14px;
+    border: 1px solid #94a3ad;
+    border-radius: 10px;
+    background: white;
+    color: inherit;
+    font: inherit;
+    font-size: 17px;
+}
+textarea.entry-input {
+    resize: vertical;
+}
+.entry-input:focus {
+    outline: none;
+    border-color: #0072b2;
+    box-shadow: 0 0 0 3px #0072b233;
+}
+.entry-input-error {
+    border-color: #b42318;
+}
+.entry-computed {
+    min-height: 52px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #f1f5f8;
+    font-weight: bold;
+}
+
+/* Choice buttons (yes / no, breeding site types, location) */
+.entry-tiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.entry-tiles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.entry-tile {
+    flex: 1 1 120px;
+    min-height: 52px;
+    padding: 10px 14px;
+    border: 2px solid #c9d3da;
+    border-radius: 10px;
+    background: white;
+    color: inherit;
+    font: inherit;
+    font-size: 16px;
+    text-align: center;
+    cursor: pointer;
+}
+.entry-tile:hover {
+    border-color: #0072b2;
+}
+.entry-tile[aria-pressed='true'] {
+    border-color: #0072b2;
+    background: #e6f2f9;
+    color: #00446b;
+    font-weight: bold;
+}
+.entry-tile:focus-visible,
+.entry-step:focus-visible,
+.entry-button:focus-visible,
+.entry-close:focus-visible {
+    outline: 3px solid #0072b2;
     outline-offset: 2px;
+}
+
+/* Location status */
+.entry-location {
+    margin-bottom: 10px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #f1f5f8;
+    color: #526472;
+}
+.entry-location-set {
+    background: #e7f5ea;
+    color: #1a6324;
+    font-weight: bold;
+}
+.entry-picking {
+    padding: 14px 22px;
+    background: #fff4e0;
+    border-bottom: 1px solid #f0d9b5;
+}
+.entry-picking p {
+    margin: 0 0 10px;
+    font-weight: bold;
+}
+
+/* Photos */
+.entry-photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 10px;
+    margin-bottom: 10px;
+}
+.entry-photo {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+    color: #526472;
+}
+.entry-photo img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 8px;
+}
+.entry-photo button {
+    padding: 6px;
+    border: 1px solid #c9d3da;
+    border-radius: 6px;
+    background: white;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+.entry-file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+.entry-file-input:focus-visible + label,
+label.entry-button:focus-within {
+    outline: 3px solid #0072b2;
+}
+
+/* Footer buttons */
+.entry-footer {
+    padding: 14px 22px 18px;
+    border-top: 1px solid #dce3e8;
+    background: white;
+}
+.entry-footer .entry-error {
+    margin: 0 0 10px;
+}
+.entry-footer-buttons {
+    display: flex;
+    gap: 12px;
+}
+.entry-footer-buttons .entry-button {
+    flex: 1;
+}
+.entry-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 12px 20px;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.entry-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+.entry-button-primary {
+    background: #0072b2;
+    color: white;
+}
+.entry-button-primary:hover:not(:disabled) {
+    background: #005a8c;
+}
+.entry-button-secondary {
+    border-color: #0072b2;
+    background: white;
+    color: #0072b2;
+}
+.entry-button-danger {
+    border-color: #b42318;
+    background: white;
+    color: #b42318;
+}
+.entry-link {
+    display: block;
+    margin: 10px auto 0;
+    padding: 6px;
+    border: none;
+    background: none;
+    color: #0072b2;
+    font: inherit;
+    font-size: 15px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* Phones: the form fills the screen; while choosing a location only a bar remains. */
+@media (max-width: 700px) {
+    .map-section {
+        position: relative;
+    }
+    .entry-panel {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        width: 100%;
+        border-left: none;
+    }
+    .entry-panel-picking {
+        top: auto;
+        bottom: 0;
+        box-shadow: 0 -2px 12px #0003;
+    }
+    .entry-panel-picking .entry-body,
+    .entry-panel-picking .entry-footer {
+        display: none;
+    }
+    .entry-tiles-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .new-entry-button {
+        top: auto;
+        bottom: 150px;
+    }
 }
